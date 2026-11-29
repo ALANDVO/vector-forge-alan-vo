@@ -75,7 +75,7 @@ class GhidraProvider:
             logger.info("analysis_cached", target_hash=target_hash[:16])
             return {
                 "session_id": session_id,
-                "target_path": str(target_path),
+                "target_path": str(Path(tmp_path)),
                 "target_hash": target_hash,
                 "evidence": cached["evidence"],
                 "from_cache": True,
@@ -91,7 +91,7 @@ class GhidraProvider:
 
         return {
             "session_id": session_id,
-            "target_path": str(target_path),
+            "target_path": str(Path(tmp_path)),
             "target_hash": target_hash,
             "evidence": result,
             "from_cache": False,
@@ -124,14 +124,14 @@ class GhidraProvider:
                 "-Xmx{}m".format(self._max_memory_mb),
                 "-jar",
                 str(jar_path),
-                str(target_path),
+                str(Path(tmp_path)),
                 "-process",
                 "-headless",
                 "-log",
                 "INFO",
             ]
 
-            logger.info("launching_ghidra", cmd=["java", "-Xmx..."], target=str(target_path))
+            logger.info("launching_ghidra", cmd=["java", "-Xmx..."], target=str(Path(tmp_path)))
 
             proc = await asyncio.create_subprocess_exec(
                 *cmd,
