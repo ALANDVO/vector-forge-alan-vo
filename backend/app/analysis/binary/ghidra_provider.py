@@ -161,10 +161,6 @@ class GhidraProvider:
             return {"error": "Ghidra analysis timed out after 300s", "session_id": session_id}
         finally:
             try:
-                target_path.unlink(missing_ok=True)
-            except Exception:
-                pass
-            try:
                 Path(tmp_path).unlink(missing_ok=True)
             except Exception:
                 pass
