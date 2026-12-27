@@ -52,6 +52,7 @@ class GhidraProvider:
         self,
         target_path: str | Path,
         session_id: str,
+        content: bytes | None = None,
         input_path: str | None = None,
     ) -> Dict[str, Any]:
         """
@@ -65,8 +66,13 @@ class GhidraProvider:
             logger.error("target_not_found", path=str(target_path))
             raise GhidraAnalysisError(msg)
 
+        # Use provided content if available, otherwise read from target
+        if content is None:
+            # Compute content hash for cache lookup
+            content = target_path.read_bytes()
+        # else: content already provided, use as-is
+
         # Compute content hash for cache lookup
-        content = target_path.read_bytes()
         target_hash = compute_target_hash(content)
 
         # Check cache first
